@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daftar Produk</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background-color: #f9f9f9; }
+        h1 { color: #333; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f8f9fa; color: #495057; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        .btn { padding: 8px 12px; text-decoration: none; color: white; border-radius: 4px; font-size: 14px; display: inline-block;}
+        .btn-add { background-color: #28a745; }
+        .btn-edit { background-color: #007bff; }
+        .btn-delete { background-color: #dc3545; }
+        .btn-filter { background-color: #17a2b8; }
+        .btn-all { background-color: #6c757d; }
+        .actions { white-space: nowrap; }
+        .controls { margin-bottom: 20px; display: flex; gap: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Daftar Produk</h1>
+    
+    <div class="controls">
+        <a href="{% url 'product_add' %}" class="btn btn-add">Tambah Produk</a>
+        {% if mode == 'filter' %}
+            <a href="?mode=all" class="btn btn-all">Tampilkan Semua Status</a>
+        {% else %}
+            <a href="?" class="btn btn-filter">Hanya 'Bisa Dijual'</a>
+        {% endif %}
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Nama Produk</th>
+                <th>Harga</th>
+                <th>Kategori</th>
+                <th>Status</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ product.nama_produk }}</td>
+                <td>Rp {{ product.harga|floatformat:0 }}</td>
+                <td>{{ product.kategori.nama_kategori }}</td>
+                <td>{{ product.status.nama_status }}</td>
+                <td class="actions">
+                    <a href="{% url 'product_edit' product.id_produk %}" class="btn btn-edit">Edit</a>
+                    <a href="{% url 'product_delete' product.id_produk %}" class="btn btn-delete" onclick="return confirm('Apakah Anda yakin ingin menghapus produk ini?');">Hapus</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" style="text-align:center;">Tidak ada data</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
